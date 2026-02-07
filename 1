@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Authority Exchange</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white">
+    <nav class="p-5 border-b border-gray-800 flex justify-between">
+        <h1 class="text-yellow-500 text-2xl font-bold">YOUR NAME EXCHANGE</h1>
+        <button onclick="showAdmin()" class="bg-gray-800 px-4 py-1 rounded">Owner Login</button>
+    </nav>
+
+    <div id="user-view" class="p-10 text-center">
+        <h2 class="text-5xl font-bold mb-4">Trade Automatically</h2>
+        <div class="bg-gray-900 p-8 rounded-xl border border-yellow-500 inline-block">
+            <p class="text-xl">Bitcoin Price: <span class="text-green-400">$65,000</span></p>
+            <button class="bg-yellow-500 text-black font-bold px-6 py-2 mt-4 rounded">Buy Now</button>
+        </div>
+    </div>
+
+    <div id="admin-view" class="hidden p-10">
+        <h2 class="text-3xl font-bold text-red-500 mb-6">Owner Command Center</h2>
+        <div class="bg-gray-800 p-6 rounded">
+            <p>New Coin Request: <b>"MoonCoin (MOON)"</b></p>
+            <button onclick="alert('Coin Approved!')" class="bg-green-600 px-4 py-2 mt-2 rounded">APPROVE & LAUNCH</button>
+            <button onclick="alert('Coin Rejected')" class="bg-red-600 px-4 py-2 mt-2 rounded ml-2">REJECT</button>
+        </div>
+        <button onclick="showUser()" class="mt-10 text-gray-400 underline">Back to Shop</button>
+    </div>
+
+    <script>
+        function showAdmin() {
+            let pass = prompt("Enter Owner Password:");
+            if(pass === "1234") { // This is your password
+                document.getElementById('user-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.remove('hidden');
+            } else { alert("Wrong password!"); }
+        }
+        function showUser() {
+            document.getElementById('admin-view').classList.add('hidden');
+            document.getElementById('user-view').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
